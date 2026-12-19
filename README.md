@@ -1,8 +1,8 @@
 # Password Generator
 
-A fast, private password generator that runs entirely in the browser. It's a static site with no build step and no dependencies, hosted on GitHub Pages.
+A fast, private generator for passwords, passphrases and PINs that runs entirely in the browser. It's a static site with no build step and no dependencies, hosted on GitHub Pages.
 
-- **Live site:** [simonesarti.github.io/password-generator](https://simonesarti.github.io/password-generator/)
+- **Live site:** [simonesarti.github.io/password-generator](https://simonesarti.github.io/password-generator/), with dedicated pages for the [passphrase generator](https://simonesarti.github.io/password-generator/passphrase-generator/) and the [PIN generator](https://simonesarti.github.io/password-generator/pin-generator/)
 - **Repository:** [github.com/simonesarti/password-generator](https://github.com/simonesarti/password-generator)
 
 ## Features
@@ -25,9 +25,8 @@ The options follow what Bitwarden, 1Password and LastPass offer.
 
 **PIN**: 4–12 digits
 
-Each generator also has its own page, which opens on that tab and has its own questions section: [passphrase generator](https://simonesarti.github.io/password-generator/passphrase-generator/) and [PIN generator](https://simonesarti.github.io/password-generator/pin-generator/).
-
 **Also**
+- A page for each generator, with its own questions section. Every page has all three tabs; the passphrase and PIN pages open on their own tab, and the home page opens on the tab you used last
 - Strength meter with entropy in bits and an estimated crack time
 - Numbers and symbols are colour-coded so similar-looking characters are easy to tell apart
 - One-click copy, plus a list of values copied this session (kept in memory only)
@@ -39,7 +38,7 @@ Each generator also has its own page, which opens on that tab and has its own qu
 
 - Randomness comes from `crypto.getRandomValues` (Web Crypto CSPRNG). Rejection sampling removes modulo bias.
 - Every enabled character type is guaranteed to appear at least once, and the characters are then shuffled with Fisher–Yates.
-- Entropy is calculated from how the value was generated (pool size, word count), not from how it looks.
+- Entropy is calculated from how the value was generated (pool size, word count, random separators), not from how it looks.
 - A strict Content Security Policy is set: only same-origin scripts, styles, manifest and service worker, and no network connections from the page.
 - The service worker only caches the site's own files, network-first, so online visitors always get the latest version.
 - No analytics, cookies, fonts, CDNs or other third-party requests.
@@ -52,16 +51,19 @@ Clone the repository, then open `index.html` directly or serve the folder:
 git clone git@github.com:simonesarti/password-generator.git
 cd password-generator
 python3 -m http.server 8000
-# then open http://localhost:8000
+# then open http://localhost:8000 (and /passphrase-generator/, /pin-generator/)
 ```
 
 ## Tests
 
-The generator logic (`assets/js/generator.js`) has no DOM dependencies and is tested with Node's built-in test runner (Node 18+). `tests/pages.test.js` checks that the three pages, the sitemap and the service worker agree with each other:
+Tests use Node's built-in test runner (Node 18+), with no dependencies:
 
 ```sh
 node --test tests/*.test.js
 ```
+
+- `tests/generator.test.js` covers the generator logic (`assets/js/generator.js`), which has no DOM dependencies.
+- `tests/pages.test.js` checks that the three pages have identical generator markup and valid local links, and that the sitemap and the service worker's precache list match the pages.
 
 ## Deployment
 
@@ -78,6 +80,7 @@ The empty `.nojekyll` file tells GitHub Pages to serve the files as they are, wi
 - A new page also needs a `<url>` in `sitemap.xml`, an entry in `PRECACHE`, a link in each page's footer navigation, and an entry in `PAGES` in `tests/pages.test.js`.
 - After significant content changes, update `<lastmod>` in `sitemap.xml`.
 - Keep `google110ebfc67e1bc614.html`: it verifies the site in Google Search Console, and removing it un-verifies the site.
+- Don't add a `robots.txt` here: on a GitHub Pages project site, crawlers only read it at the host root (`simonesarti.github.io/robots.txt`, a different repository). The sitemap is submitted in Search Console instead.
 
 ## Project structure
 
