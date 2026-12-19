@@ -8,10 +8,12 @@
  */
 'use strict';
 
-const CACHE = 'pwg-v1';
+const CACHE = 'pwg-v2';
 const PRECACHE = [
   './',
   'index.html',
+  'passphrase-generator/',
+  'pin-generator/',
   'favicon.svg',
   'manifest.webmanifest',
   'assets/css/style.css',

@@ -25,6 +25,8 @@ The options follow what Bitwarden, 1Password and LastPass offer.
 
 **PIN**: 4–12 digits
 
+Each generator also has its own page, which opens on that tab and has its own questions section: [passphrase generator](https://simonesarti.github.io/password-generator/passphrase-generator/) and [PIN generator](https://simonesarti.github.io/password-generator/pin-generator/).
+
 **Also**
 - Strength meter with entropy in bits and an estimated crack time
 - Numbers and symbols are colour-coded so similar-looking characters are easy to tell apart
@@ -55,7 +57,7 @@ python3 -m http.server 8000
 
 ## Tests
 
-The generator logic (`assets/js/generator.js`) has no DOM dependencies and is tested with Node's built-in test runner (Node 18+):
+The generator logic (`assets/js/generator.js`) has no DOM dependencies and is tested with Node's built-in test runner (Node 18+). `tests/pages.test.js` checks that the three pages, the sitemap and the service worker agree with each other:
 
 ```sh
 node --test tests/*.test.js
@@ -72,6 +74,8 @@ The empty `.nojekyll` file tells GitHub Pages to serve the files as they are, wi
 ## Maintenance notes
 
 - When site files are added, removed or renamed, update `PRECACHE` in `sw.js` and bump its `CACHE` version, or the offline copy will be incomplete.
+- The generator markup is copied into all three pages (there is no build step). Change it in every page; `tests/pages.test.js` fails if the copies differ. Pages in subfolders reference shared files with `../`.
+- A new page also needs a `<url>` in `sitemap.xml`, an entry in `PRECACHE`, a link in each page's footer navigation, and an entry in `PAGES` in `tests/pages.test.js`.
 - After significant content changes, update `<lastmod>` in `sitemap.xml`.
 - Keep `google110ebfc67e1bc614.html`: it verifies the site in Google Search Console, and removing it un-verifies the site.
 
@@ -79,7 +83,9 @@ The empty `.nojekyll` file tells GitHub Pages to serve the files as they are, wi
 
 ```
 LICENSE                  MIT license (code)
-index.html               page markup, SEO and link-preview tags, structured data
+index.html               password generator page: markup, SEO and link-preview tags, structured data
+passphrase-generator/    passphrase generator page (opens on the Passphrase tab)
+pin-generator/           PIN generator page (opens on the PIN tab)
 favicon.svg
 manifest.webmanifest     web app manifest (installable app)
 sw.js                    service worker (offline support)
@@ -92,7 +98,7 @@ assets/js/theme.js       applies the saved theme before first paint
 assets/js/wordlist.js    EFF Long Wordlist
 assets/js/generator.js   generation, entropy and strength logic (pure, testable)
 assets/js/app.js         UI wiring
-tests/                   Node unit tests for generator.js
+tests/                   Node tests: generator.js logic, and consistency between pages
 ```
 
 ## License

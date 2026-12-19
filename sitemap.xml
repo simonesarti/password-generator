@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://simonesarti.github.io/password-generator/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://simonesarti.github.io/password-generator/passphrase-generator/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://simonesarti.github.io/password-generator/pin-generator/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

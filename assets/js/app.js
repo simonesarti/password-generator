@@ -8,6 +8,9 @@
   const HISTORY_MAX = 20;
   const MODES = ['password', 'passphrase', 'pin'];
   const MODE_LABELS = { password: 'Password', passphrase: 'Passphrase', pin: 'PIN' };
+  // sw.js sits at the site root, two levels above this script. Resolving it
+  // from here keeps it right on pages in subfolders (e.g. /pin-generator/).
+  const SW_URL = new URL('../../sw.js', document.currentScript.src);
 
   const $ = (id) => document.getElementById(id);
 
@@ -49,6 +52,9 @@
   }
 
   const settings = loadSettings();
+  // Pages dedicated to one mode (e.g. /passphrase-generator/) open on it.
+  const pageMode = document.body.dataset.pageMode;
+  if (MODES.includes(pageMode)) settings.mode = pageMode;
   const saveSettings = () => storage.set(SETTINGS_KEY, JSON.stringify(settings));
 
   /* ---------- control bindings ---------- */
@@ -520,7 +526,7 @@
   // Offline support: cache the site so it keeps working without a connection.
   if ('serviceWorker' in navigator && window.isSecureContext) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => { /* offline mode is optional */ });
+      navigator.serviceWorker.register(SW_URL).catch(() => { /* offline mode is optional */ });
     });
   }
 })();
